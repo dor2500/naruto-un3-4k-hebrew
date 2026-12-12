@@ -28,10 +28,11 @@ def write_pcsx2_config(
     """Write PCSX2.ini, cheats pnach, and texture pack directories."""
     inis_dir = os.path.join(pcsx2_dir, "inis")
     cheats_dir = os.path.join(pcsx2_dir, "cheats")
+    gamesettings_dir = os.path.join(pcsx2_dir, "gamesettings")
     tex_dir = os.path.join(pcsx2_dir, "textures", "SLUS-21727", "replacements")
     bios_dir = os.path.join(pcsx2_dir, "bios")
 
-    for d in (inis_dir, cheats_dir, tex_dir, bios_dir):
+    for d in (inis_dir, cheats_dir, gamesettings_dir, tex_dir, bios_dir):
         os.makedirs(d, exist_ok=True)
 
     # Mark portable mode for PCSX2 Qt
@@ -85,6 +86,7 @@ def write_pcsx2_config(
 
     ensure_sec("UI")
     cfg.set("UI", "ConfirmShutdown", "false")
+    cfg.set("UI", "SetupWizardIncomplete", "false")
     cfg.set("UI", "StartFullscreen", "true" if fullscreen else "false")
 
     ensure_sec("InputSources")
@@ -148,6 +150,21 @@ def write_pcsx2_config(
 
     with open(ini_path, "w", encoding="utf-8") as f:
         cfg.write(f)
+
+    # Per-game INI (forces 4K & cheats specifically for SLUS-21727)
+    game_ini_path = os.path.join(gamesettings_dir, "SLUS-21727_EE3737A4.ini")
+    gcfg = configparser.ConfigParser(interpolation=None)
+    gcfg.optionxform = str
+    gcfg.add_section("EmuCore")
+    gcfg.set("EmuCore", "EnableCheats", "true")
+    gcfg.set("EmuCore", "EnableWideScreenPatches", "true" if widescreen else "false")
+    gcfg.add_section("EmuCore/GS")
+    gcfg.set("EmuCore/GS", "upscale_multiplier", str(upscale_multiplier))
+    gcfg.set("EmuCore/GS", "MaxAnisotropy", "16")
+    gcfg.set("EmuCore/GS", "AspectRatio", "16:9" if widescreen else "4:3")
+    gcfg.set("EmuCore/GS", "LoadTextureReplacements", "true")
+    with open(game_ini_path, "w", encoding="utf-8") as f:
+        gcfg.write(f)
 
     # Texture pack readme
     pack_readme = os.path.join(tex_dir, "README_HEBREW_PACK.txt")
