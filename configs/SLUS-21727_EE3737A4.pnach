@@ -1,0 +1,11 @@
+gametitle=Naruto - Ultimate Ninja 3 (U)(SLUS-21727)
+
+[Widescreen 16:9]
+gsaspectratio=16:9
+description=Widescreen Hack (NTSC-U by Arapapa)
+patch=1,EE,20B60B54,word,3f400000
+
+[Unlock All Characters (Duel & Mission)]
+description=Unlocks all 42 playable characters immediately in VS/Duel and Mission modes
+patch=1,EE,20278708,extended,24020003
+patch=1,EE,20278754,extended,24020003

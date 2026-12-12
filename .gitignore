@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+build/
+dist/
+*.spec
+pcsx2/
+*.iso
+*.chd
+*.bin
+.pyi_cache/
+release_pkg/
+launcher_settings.json
