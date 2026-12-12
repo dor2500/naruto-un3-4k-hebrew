@@ -192,7 +192,7 @@ class NarutoLauncherApp(ctk.CTk):
         ctk.CTkOptionMenu(
             opts_card,
             variable=self.input_var,
-            values=["מקלדת ועכבר (Keyboard & Mouse)", "שלט (Controller)"],
+            values=["מקלדת ועכבר (Keyboard & Mouse)", "מקלדת בלבד (Keyboard Only)", "שלט (Controller)"],
             width=260,
             fg_color="#252c47",
             button_color="#ff6a00",
@@ -374,7 +374,13 @@ class NarutoLauncherApp(ctk.CTk):
             "Full HD (1080p - 3x)": 3,
         }
         upscale = res_map.get(self.res_var.get(), 6)
-        input_mode = "keyboard_mouse" if "מקלדת" in self.input_var.get() else "controller"
+        sel_input = self.input_var.get()
+        if "מקלדת ועכבר" in sel_input:
+            input_mode = "keyboard_mouse"
+        elif "מקלדת בלבד" in sel_input:
+            input_mode = "keyboard_only"
+        else:
+            input_mode = "controller"
 
         self._save_settings()
         write_pcsx2_config(

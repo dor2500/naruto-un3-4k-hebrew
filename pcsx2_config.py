@@ -95,9 +95,17 @@ def write_pcsx2_config(
     cfg.set("InputSources", "SDL", "true")
     cfg.set("InputSources", "XInput", "true")
 
+    ensure_sec("Hotkeys")
+    if input_mode in ("keyboard_mouse", "keyboard_only"):
+        # Prevent PCSX2 default hotkeys (Space=TogglePause, F1/F2=SaveState) from hijacking gameplay keys
+        cfg.set("Hotkeys", "TogglePause", "Keyboard/Pause")
+        cfg.set("Hotkeys", "SaveStateToSlot", "Keyboard/F5")
+        cfg.set("Hotkeys", "NextSaveStateSlot", "Keyboard/F6")
+        cfg.set("Hotkeys", "LoadStateFromSlot", "Keyboard/F7")
+
     ensure_sec("Pad1")
     cfg.set("Pad1", "Type", "DualShock2")
-    if input_mode == "keyboard_mouse":
+    if input_mode in ("keyboard_mouse", "keyboard_only"):
         kb_map = {
             "Up": "Keyboard/Up",
             "Down": "Keyboard/Down",
@@ -107,9 +115,13 @@ def write_pcsx2_config(
             "LDown": "Keyboard/S",
             "LLeft": "Keyboard/A",
             "LRight": "Keyboard/D",
+            "RUp": "Keyboard/I",
+            "RDown": "Keyboard/K",
+            "RLeft": "Keyboard/J",
+            "RRight": "Keyboard/L",
             "Cross": "Keyboard/Space",
-            "Circle": "Pointer-0/LeftButton",
-            "Square": "Pointer-0/RightButton",
+            "Circle": "Pointer-0/LeftButton" if input_mode == "keyboard_mouse" else "Keyboard/J",
+            "Square": "Pointer-0/RightButton" if input_mode == "keyboard_mouse" else "Keyboard/L",
             "Triangle": "Keyboard/E",
             "L1": "Keyboard/Shift",
             "R1": "Keyboard/Q",
